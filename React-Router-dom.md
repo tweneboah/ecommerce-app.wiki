@@ -8,3 +8,8 @@
 
 
 *params: are the url parameters. Any value that comes after /: becomes a parameter
+
+### When a Route takes in a component to render as a route it injects three objects
+1. history
+2. match
+3. location
