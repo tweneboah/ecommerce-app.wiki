@@ -13,3 +13,61 @@
 1. history
 2. match
 3. location
+
+# history
+* This has a built in function that allows us to use browsers's back and forward 
+
+# match is an object that contains params, url and the path the user is visiting. to access any params use ```match.params```
+```{props.match.params.hatId}```
+
+# history
+
+* We have to ways of navigating in react
+1. Link 
+2. push from history
+
+```js
+import React from 'react';
+import './App.css';
+import HomePage from './Pages/HomePage/Home';
+import {Route, Link } from 'react-router-dom'
+
+
+const Hats = (props) => {
+
+  console.log('Hats', props)
+  return (
+    <div>
+      <h1>Hats Route</h1>
+      {props.match.params[0]}
+    </div>
+  )
+}
+
+const HatsDetail = (props) => {
+  console.log('hats Detail', props)
+  return (
+    <div>
+      
+      <h1>Details</h1>
+      <h1>The hat's id is :  {props.match.params.hatId}</h1>
+    </div>
+  )
+}
+
+
+function App(props) {
+  console.log('App', props)
+  return (
+    <div className="App">
+     <Link to = '/hats'>Hats</Link>
+       <Route exact path = '/hats' component = {Hats}/>
+       <Route exact path = '/hats/:hatId' component = {HatsDetail}/>
+       <Route exact path = '/' component = {HomePage}/>
+    </div>
+  );
+}
+
+export default App;
+
+```
