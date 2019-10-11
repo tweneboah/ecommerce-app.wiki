@@ -26,6 +26,8 @@
 1. Link 
 2. push from history
 
+## NOTE: 
+Any component that is rendered by Route does not have history, match and location and this makes a component to use Link and history. For example when creating a header
 ```js
 import React from 'react';
 import './App.css';
